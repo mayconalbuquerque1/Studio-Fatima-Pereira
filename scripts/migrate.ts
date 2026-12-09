@@ -22,6 +22,6 @@ setTimeout(() => {
 }, 120_000).unref();
 
 main().catch((err) => {
-  console.error("Falha ao atualizar o banco:", err?.message ?? err);
+  console.error("Falha ao atualizar o banco:", err?.cause?.message ?? err?.cause?.code ?? err?.message ?? err);
   process.exit(1);
 });
