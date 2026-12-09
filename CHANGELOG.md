@@ -11,6 +11,7 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
 ### Corrigido
 - Página ainda podia carregar sem fim quando o pooler do Supabase aceitava a conexão mas não respondia:
   cada requisição agora tem limite de 20s e mostra erro.
+- Conexões com o banco são renovadas a cada 5 minutos, evitando reaproveitar conexões derrubadas por um restart do Supabase.
 
 ## [0.1.2] - 2026-12-09
 
