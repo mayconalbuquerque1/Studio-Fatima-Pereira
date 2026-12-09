@@ -11,6 +11,7 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
 ### Corrigido
 - Páginas ficavam carregando sem fim quando o banco não respondia: conexão agora desiste em 10 segundos
   e o sistema mostra uma tela de erro explicando o que verificar.
+- Atualização do banco no deploy tenta de novo quando o pooler do Supabase falha temporariamente.
 
 ## [0.1.1] - 2026-12-09
 
