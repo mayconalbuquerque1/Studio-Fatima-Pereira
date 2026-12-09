@@ -98,6 +98,10 @@ src/app/(app)/              # telas do sistema
 src/app/(auth)/             # login e primeiro acesso
 ```
 
+## Versionamento
+
+Versionamento semântico com tags na `main` e histórico no [CHANGELOG.md](CHANGELOG.md). Fluxo de branches e commits em [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Próximas etapas
 
 - **Etapa 2 – Financeiro e Despesas:** registrar pagamentos de taxas pelos profissionais
