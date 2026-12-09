@@ -8,7 +8,8 @@ function createClient() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL não definida. Veja o arquivo .env.example.");
   // prepare:false é necessário no pooler de transações do Supabase.
-  return postgres(url, { prepare: false, max: 5 });
+  // connect_timeout: falha em 10s em vez de deixar a página carregando sem fim
+  return postgres(url, { prepare: false, max: 5, connect_timeout: 10, idle_timeout: 20 });
 }
 
 const pg = globalForDb.pg ?? createClient();

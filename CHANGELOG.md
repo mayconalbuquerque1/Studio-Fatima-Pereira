@@ -6,6 +6,12 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
 
 ## [Não lançado]
 
+## [0.1.2] - 2026-12-09
+
+### Corrigido
+- Páginas ficavam carregando sem fim quando o banco não respondia: conexão agora desiste em 10 segundos
+  e o sistema mostra uma tela de erro explicando o que verificar.
+
 ## [0.1.1] - 2026-12-09
 
 ### Corrigido
@@ -24,6 +30,7 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
 - Dashboard inicial, recursos de LGPD (exportar e excluir dados da cliente).
 - Node.js 24 LTS.
 
-[Não lançado]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/compare/v0.1.1...develop
+[Não lançado]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/compare/v0.1.2...develop
+[0.1.2]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/releases/tag/v0.1.0
