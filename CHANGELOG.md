@@ -1,0 +1,29 @@
+# Changelog
+
+Todas as mudanças relevantes do projeto ficam registradas aqui.
+O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
+e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+## [Não lançado]
+
+## [0.1.1] - 2026-12-09
+
+### Corrigido
+- Site respondia 404 na Vercel: `vercel.json` fixa o framework Next.js e a região `gru1` (São Paulo).
+
+### Adicionado
+- Política de versionamento (SemVer, Conventional Commits, CHANGELOG e tags automáticas na `main`).
+
+## [0.1.0] - 2026-12-09
+
+### Adicionado
+- Etapa 1: login da proprietária, menu lateral, cadastros de clientes, profissionais e serviços.
+- Agenda por dia, semana e mês com status, reagendamento, cancelamento e histórico.
+- Bloqueio de horários conflitantes por profissional (no app e no banco).
+- Taxa da proprietária congelada ao concluir cada atendimento (fixa em R$ ou percentual).
+- Dashboard inicial, recursos de LGPD (exportar e excluir dados da cliente).
+- Node.js 24 LTS.
+
+[Não lançado]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/compare/v0.1.1...develop
+[0.1.1]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/releases/tag/v0.1.0
