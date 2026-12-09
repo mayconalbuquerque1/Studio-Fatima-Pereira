@@ -6,6 +6,13 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
 
 ## [Não lançado]
 
+## [0.1.3] - 2026-12-09
+
+### Corrigido
+- Página ainda podia carregar sem fim quando o pooler do Supabase aceitava a conexão mas não respondia:
+  cada requisição agora tem limite de 20s e mostra erro.
+- Conexões com o banco são renovadas a cada 5 minutos, evitando reaproveitar conexões derrubadas por um restart do Supabase.
+
 ## [0.1.2] - 2026-12-09
 
 ### Corrigido
@@ -31,7 +38,8 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
 - Dashboard inicial, recursos de LGPD (exportar e excluir dados da cliente).
 - Node.js 24 LTS.
 
-[Não lançado]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/compare/v0.1.2...develop
+[Não lançado]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/compare/v0.1.3...develop
+[0.1.3]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/mayconalbuquerque1/Studio-Fatima-Pereira/releases/tag/v0.1.0
