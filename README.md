@@ -69,7 +69,7 @@ No celular, abra o site no navegador e use “Adicionar à tela inicial” para 
 
 ## Desenvolvimento local
 
-Requer Node.js 20+ e PostgreSQL 14+.
+Requer Node.js 24 LTS (veja `.nvmrc`) e PostgreSQL 14+.
 
 ```bash
 cp .env.example .env        # ajuste DATABASE_URL, AUTH_SECRET e SETUP_CODE
