@@ -4,7 +4,7 @@ import Link from "next/link";
 import { StatusBadge } from "@/components/status-badge";
 import { PageHeader, Stat } from "@/components/ui";
 import { appointments } from "@/db/schema";
-import { countDone, periodIndicators } from "@/lib/dashboard";
+import { countDoneByRanges, periodIndicators } from "@/lib/dashboard";
 import { capFirst, fmt, fmtTime, nowTz, type Period, periodRange } from "@/lib/dates";
 import { formatBRL } from "@/lib/money";
 import { listAppointmentsDetailed } from "@/lib/queries";
@@ -24,12 +24,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const { start, end } = periodRange(period);
   const r = (p: Period) => periodRange(p);
 
-  const [ind, today, week, month, year, upcoming] = await Promise.all([
+  // No máximo 3 consultas ao mesmo tempo (o pool tem 5 conexões e o layout também consulta).
+  const [ind, [today, week, month, year], upcoming] = await Promise.all([
     periodIndicators(start, end),
-    countDone(r("dia").start, r("dia").end),
-    countDone(r("semana").start, r("semana").end),
-    countDone(r("mes").start, r("mes").end),
-    countDone(r("ano").start, r("ano").end),
+    countDoneByRanges([r("dia"), r("semana"), r("mes"), r("ano")]),
     listAppointmentsDetailed(and(gte(appointments.startsAt, new Date()), inArray(appointments.status, ["agendado", "confirmado"])), "asc", 8),
   ]);
 
