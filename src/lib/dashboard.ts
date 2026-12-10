@@ -43,10 +43,24 @@ export async function periodIndicators(start: Date, end: Date) {
   return { ...r, newClients: Number(nr?.novas ?? 0), returningClients: Number(nr?.recorrentes ?? 0), upcoming };
 }
 
-export async function countDone(start: Date, end: Date) {
-  const [r] = await db
-    .select({ n: sql<number>`count(*)::int` })
+/**
+ * Conta atendimentos concluídos em vários períodos [start, end) com UMA só consulta.
+ * Evita disparar várias consultas em paralelo, que estouram o pool de conexões e
+ * travam no pooler de transações do Supabase (statement timeout).
+ */
+export async function countDoneByRanges(ranges: { start: Date; end: Date }[]): Promise<number[]> {
+  if (ranges.length === 0) return [];
+  const min = new Date(Math.min(...ranges.map((r) => r.start.getTime())));
+  const max = new Date(Math.max(...ranges.map((r) => r.end.getTime())));
+  const cols = Object.fromEntries(
+    ranges.map((r, i) => [
+      `c${i}`,
+      sql<number>`count(*) filter (where ${appointments.startsAt} >= ${r.start.toISOString()} and ${appointments.startsAt} < ${r.end.toISOString()})::int`,
+    ]),
+  );
+  const [row] = await db
+    .select(cols)
     .from(appointments)
-    .where(and(eq(appointments.status, "concluido"), gte(appointments.startsAt, start), lt(appointments.startsAt, end)));
-  return r.n;
+    .where(and(eq(appointments.status, "concluido"), gte(appointments.startsAt, min), lt(appointments.startsAt, max)));
+  return ranges.map((_, i) => Number(row?.[`c${i}`] ?? 0));
 }

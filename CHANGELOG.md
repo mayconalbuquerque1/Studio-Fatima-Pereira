@@ -6,6 +6,13 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
 
 ## [Não lançado]
 
+## [0.1.4] - 2026-12-10
+
+### Corrigido
+- Dashboard falhava com "statement timeout": as contagens de atendimentos de hoje, semana, mês e ano
+  agora saem de uma só consulta, e a página faz no máximo 3 consultas ao mesmo tempo, abaixo do
+  limite de conexões do pool.
+
 ## [0.1.2] - 2026-12-09
 
 ### Corrigido
