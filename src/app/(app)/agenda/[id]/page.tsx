@@ -64,42 +64,42 @@ export default async function AppointmentPage({ params }: { params: Promise<{ id
         actions={<StatusBadge status={a.status} />}
       />
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_1.2fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_1.2fr]">
         <div className="space-y-6">
           <div className="card space-y-2 text-sm">
-            <p><span className="text-nude-700">Cliente:</span> {client.anonymizedAt ? client.name : <Link className="font-medium text-rose-600 hover:underline" href={`/clientes/${client.id}`}>{client.name}</Link>} {client.phone && <span className="text-nude-500">· {formatPhone(client.phone)}</span>}</p>
-            <p><span className="text-nude-700">Profissional:</span> {prof.name}</p>
-            <p><span className="text-nude-700">Serviço:</span> {service.name} ({a.durationMinutes} min)</p>
-            <p><span className="text-nude-700">Valor:</span> <b>{formatBRL(a.priceCents)}</b></p>
-            {a.notes && <p><span className="text-nude-700">Observações:</span> {a.notes}</p>}
-            {a.cancelReason && <p><span className="text-nude-700">Motivo:</span> {a.cancelReason}</p>}
+            <p><span className="text-cinza-700">Cliente:</span> {client.anonymizedAt ? client.name : <Link className="font-medium text-vinho-600 hover:underline" href={`/clientes/${client.id}`}>{client.name}</Link>} {client.phone && <span className="text-cinza-500">· {formatPhone(client.phone)}</span>}</p>
+            <p><span className="text-cinza-700">Profissional:</span> {prof.name}</p>
+            <p><span className="text-cinza-700">Serviço:</span> {service.name} ({a.durationMinutes} min)</p>
+            <p><span className="text-cinza-700">Valor:</span> <b>{formatBRL(a.priceCents)}</b></p>
+            {a.notes && <p><span className="text-cinza-700">Observações:</span> {a.notes}</p>}
+            {a.cancelReason && <p><span className="text-cinza-700">Motivo:</span> {a.cancelReason}</p>}
           </div>
 
           {a.status === "concluido" && (
-            <div className="card border-gold-300 bg-gradient-to-br from-white to-gold-300/10">
-              <h2 className="mb-3 font-semibold">Lançamento do atendimento</h2>
+            <div className="card ">
+              <h2 className="mb-3 text-lg font-bold">Lançamento do atendimento</h2>
               <dl className="grid grid-cols-2 gap-y-2 text-sm">
-                <dt className="text-nude-700">Faturamento bruto</dt><dd className="text-right font-medium">{formatBRL(a.priceCents)}</dd>
+                <dt className="text-cinza-700">Faturamento bruto</dt><dd className="text-right font-medium">{formatBRL(a.priceCents)}</dd>
                 {a.performedByOwner ? (
                   <>
-                    <dt className="text-nude-700">Receita própria</dt><dd className="text-right font-medium text-gold-600">{formatBRL(a.ownerRevenueCents)}</dd>
+                    <dt className="text-cinza-700">Receita própria</dt><dd className="text-right font-medium text-vinho-600">{formatBRL(a.ownerRevenueCents)}</dd>
                   </>
                 ) : (
                   <>
-                    <dt className="text-nude-700">Taxa aplicada</dt><dd className="text-right">{describeFee(a.feeType, a.feeValue)}</dd>
-                    <dt className="text-nude-700">Taxa da proprietária</dt><dd className="text-right font-medium text-gold-600">{formatBRL(a.feeCents)}</dd>
-                    <dt className="text-nude-700">Destinado ao profissional</dt><dd className="text-right font-medium">{formatBRL(a.professionalShareCents)}</dd>
+                    <dt className="text-cinza-700">Taxa aplicada</dt><dd className="text-right">{describeFee(a.feeType, a.feeValue)}</dd>
+                    <dt className="text-cinza-700">Taxa da proprietária</dt><dd className="text-right font-medium text-vinho-600">{formatBRL(a.feeCents)}</dd>
+                    <dt className="text-cinza-700">Destinado ao profissional</dt><dd className="text-right font-medium">{formatBRL(a.professionalShareCents)}</dd>
                   </>
                 )}
-                <dt className="text-nude-700">Concluído em</dt><dd className="text-right">{fmtDateTime(a.completedAt)}</dd>
+                <dt className="text-cinza-700">Concluído em</dt><dd className="text-right">{fmtDateTime(a.completedAt)}</dd>
               </dl>
-              <p className="mt-3 text-xs text-nude-500">Estes valores ficam congelados: mudanças futuras na taxa do profissional não alteram este registro.</p>
+              <p className="mt-3 text-xs text-cinza-500">Estes valores ficam congelados: mudanças futuras na taxa do profissional não alteram este registro.</p>
             </div>
           )}
 
           {transitions.length > 0 && (
             <div className="card">
-              <h2 className="mb-3 font-semibold">Ações</h2>
+              <h2 className="mb-3 text-lg font-bold">Ações</h2>
               <ActionForm action={changeStatusAction.bind(null, id)} className="space-y-3">
                 {(transitions.includes("cancelado") || transitions.includes("nao_compareceu")) && (
                   <label className="block">
@@ -114,7 +114,7 @@ export default async function AppointmentPage({ params }: { params: Promise<{ id
                       name="to"
                       value={t}
                       pendingText="Aguarde…"
-                      className={t === "concluido" ? "btn-gold" : t === "cancelado" || t === "nao_compareceu" ? "btn-danger" : "btn-outline"}
+                      className={t === "concluido" ? "btn-primary" : t === "cancelado" || t === "nao_compareceu" ? "btn-danger" : "btn-outline"}
                     >
                       {t === "em_atendimento" && reopenLabel ? reopenLabel : ACTION_LABEL[t]}
                     </SubmitButton>
@@ -125,15 +125,15 @@ export default async function AppointmentPage({ params }: { params: Promise<{ id
           )}
 
           <div className="card">
-            <h2 className="mb-3 font-semibold">Histórico</h2>
-            <ol className="space-y-3 border-l-2 border-rose-100 pl-4 text-sm">
+            <h2 className="mb-3 text-lg font-bold">Histórico</h2>
+            <ol className="space-y-3 border-l-2 border-vinho-100 pl-4 text-sm">
               {history.map((h) => (
                 <li key={h.id}>
                   <p className="font-medium">
                     {HISTORY_LABEL[h.action] ?? h.action}
                     {h.toStatus && <> → {STATUS_LABEL[h.toStatus]}</>}
                   </p>
-                  <p className="text-xs text-nude-500">{fmtDateTime(h.createdAt)}</p>
+                  <p className="text-xs text-cinza-500">{fmtDateTime(h.createdAt)}</p>
                   <HistoryDetails details={h.details as Record<string, unknown> | null} />
                 </li>
               ))}
@@ -143,7 +143,7 @@ export default async function AppointmentPage({ params }: { params: Promise<{ id
 
         {editable && (
           <div>
-            <h2 className="mb-3 font-semibold">Editar ou reagendar</h2>
+            <h2 className="mb-3 text-lg font-bold">Editar ou reagendar</h2>
             <AppointmentForm
               action={updateAppointmentAction.bind(null, id)}
               allowNewClient={false}
@@ -188,7 +188,7 @@ function HistoryDetails({ details }: { details: Record<string, unknown> | null }
   if (details.desfeito) lines.push("Lançamento financeiro desfeito");
   if (lines.length === 0) return null;
   return (
-    <ul className="mt-1 text-xs text-nude-700">
+    <ul className="mt-1 text-xs text-cinza-700">
       {lines.map((l) => <li key={l}>{l}</li>)}
     </ul>
   );

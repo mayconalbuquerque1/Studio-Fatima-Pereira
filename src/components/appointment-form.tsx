@@ -85,12 +85,12 @@ export function AppointmentForm({
               autoComplete="off"
             />
             {showList && matches.length > 0 && (
-              <ul className="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded-xl border border-nude-200 bg-white shadow-lg">
+              <ul className="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded border border-cinza-200 bg-white shadow-lg">
                 {matches.map((c) => (
                   <li key={c.id}>
                     <button
                       type="button"
-                      className="flex w-full justify-between px-3 py-2 text-left text-sm hover:bg-rose-50"
+                      className="flex w-full justify-between px-3 py-2 text-left text-sm hover:bg-vinho-50"
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => {
                         setClientId(c.id);
@@ -99,7 +99,7 @@ export function AppointmentForm({
                       }}
                     >
                       <span>{c.name}</span>
-                      <span className="text-nude-500">{c.phone ?? ""}</span>
+                      <span className="text-cinza-500">{c.phone ?? ""}</span>
                     </button>
                   </li>
                 ))}
@@ -114,7 +114,7 @@ export function AppointmentForm({
           </div>
         )}
         {allowNewClient && (
-          <button type="button" className="mt-2 text-xs font-medium text-rose-600 hover:underline" onClick={() => setNewClient(!newClient)}>
+          <button type="button" className="mt-2 text-xs font-medium text-vinho-600 hover:underline" onClick={() => setNewClient(!newClient)}>
             {newClient ? "Escolher cliente já cadastrada" : "+ Cadastrar nova cliente"}
           </button>
         )}

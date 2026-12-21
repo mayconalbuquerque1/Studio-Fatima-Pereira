@@ -1,12 +1,11 @@
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-rose-100 via-nude-50 to-white p-4">
-      <div className="w-full max-w-sm">
-        <div className="mb-6 text-center">
-          <p className="display text-4xl font-semibold text-ink">Studio Fatima Pereira</p>
-          <div className="mx-auto mt-3 h-px w-24 bg-gradient-to-r from-transparent via-gold-500 to-transparent" />
-        </div>
-        <div className="card p-6">{children}</div>
+    <main className="flex min-h-screen flex-col bg-vinho-600 lg:flex-row">
+      <p className="px-6 pb-8 pt-10 text-5xl font-extrabold leading-[0.95] tracking-tight text-white lg:flex lg:w-1/2 lg:items-end lg:p-14 lg:text-8xl">
+        Studio<br />Fatima<br />Pereira
+      </p>
+      <div className="flex flex-1 bg-white px-6 py-8 lg:items-center lg:p-14">
+        <div className="w-full max-w-sm">{children}</div>
       </div>
     </main>
   );

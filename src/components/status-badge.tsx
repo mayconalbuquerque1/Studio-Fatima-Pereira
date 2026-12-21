@@ -3,12 +3,12 @@ import type { AppointmentStatus } from "@/db/schema";
 import { STATUS_LABEL } from "@/lib/appointments";
 
 const STYLE: Record<AppointmentStatus, string> = {
-  agendado: "bg-nude-100 text-nude-700",
-  confirmado: "bg-sky-50 text-sky-700",
-  em_atendimento: "bg-amber-50 text-amber-700",
-  concluido: "bg-emerald-50 text-emerald-700",
-  cancelado: "bg-zinc-100 text-zinc-500 line-through",
-  nao_compareceu: "bg-red-50 text-red-700",
+  agendado: "border border-cinza-400 text-cinza-700",
+  confirmado: "border border-ink text-ink",
+  em_atendimento: "bg-ink text-white",
+  concluido: "bg-vinho-100 text-vinho-600",
+  cancelado: "border border-cinza-300 text-cinza-500 line-through",
+  nao_compareceu: "border border-vermelho-600 text-vermelho-700",
 };
 
 export function StatusBadge({ status }: { status: AppointmentStatus }) {

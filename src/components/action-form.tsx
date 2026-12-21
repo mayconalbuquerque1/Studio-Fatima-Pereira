@@ -56,14 +56,14 @@ export function PendingProvider({ pending, children }: { pending: boolean; child
 export function FormFeedback({ state }: { state: ActionState }) {
   if (state.error) {
     return (
-      <p role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 sm:col-span-2">
+      <p role="alert" className="mt-3 rounded border border-vermelho-600 bg-white px-3 py-2 text-sm font-medium text-vermelho-700 sm:col-span-2">
         {state.error}
       </p>
     );
   }
   if (state.ok && state.message) {
     return (
-      <p role="status" className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800 sm:col-span-2">
+      <p role="status" className="mt-3 rounded border border-cinza-300 bg-cinza-50 px-3 py-2 text-sm font-medium text-ink sm:col-span-2">
         {state.message}
       </p>
     );

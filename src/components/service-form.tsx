@@ -20,7 +20,7 @@ export function ServiceForm({ action, service }: { action: (s: ActionState, fd: 
         <input className="input" name="price" inputMode="decimal" defaultValue={centsToInput(service?.priceCents) || ""} placeholder="50,00" required />
       </Field>
       <label className="flex items-center gap-2 self-end pb-2 text-sm">
-        <input type="checkbox" name="active" defaultChecked={service?.active ?? true} className="h-4 w-4 accent-rose-500" /> Ativo
+        <input type="checkbox" name="active" defaultChecked={service?.active ?? true} className="h-4 w-4 accent-vinho-600" /> Ativo
       </label>
       <Field label="Descrição" className="sm:col-span-2">
         <textarea className="input min-h-20" name="description" defaultValue={service?.description ?? ""} />

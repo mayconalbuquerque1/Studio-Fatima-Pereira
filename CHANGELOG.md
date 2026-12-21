@@ -6,6 +6,20 @@ e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/
 
 ## [Não lançado]
 
+## [0.2.0] - 2026-12-21
+
+### Adicionado
+- Cartela de esmaltes no cadastro de profissionais: dez cores com nome, no lugar do seletor de cor livre.
+  Cores já salvas continuam valendo até outra ser escolhida.
+- Agenda filtrada por profissional ao tocar na cor dela, e linha com a hora atual.
+
+### Alterado
+- Novo visual em todas as telas: fundo branco, cores de esmalte (vinho, coral e vermelho), sem degradê,
+  dourado ou cartões, com a fonte Bricolage Grotesque.
+- Agenda com blocos de cor cheia para o que vai acontecer, tom claro para concluídos e contorno para
+  faltas e cancelamentos. Na visão do dia e no celular, a situação também aparece escrita.
+- No celular, a agenda abre na lista do dia e mostra dia e semana em lista, sem a grade de horários.
+
 ## [0.1.4] - 2026-12-10
 
 ### Corrigido

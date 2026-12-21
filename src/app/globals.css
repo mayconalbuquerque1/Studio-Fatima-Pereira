@@ -1,46 +1,54 @@
 @import "tailwindcss";
 
+/* Cartela de esmaltes: base branca e cores cheias, cada uma com uma função. */
 @theme {
-  --color-rose-50: #fdf6f7;
-  --color-rose-100: #f9e8ec;
-  --color-rose-200: #f2d3da;
-  --color-rose-300: #e7b3bf;
-  --color-rose-400: #d8909f;
-  --color-rose-500: #c36f82;
-  --color-rose-600: #a85669;
-  --color-rose-700: #8a4455;
-  --color-nude-50: #fbf7f4;
-  --color-nude-100: #f4ebe4;
-  --color-nude-200: #e9d5c9;
-  --color-nude-300: #d9bba9;
-  --color-nude-500: #a88370;
-  --color-nude-700: #6f5446;
-  --color-gold-300: #e3cf9f;
-  --color-gold-400: #d1b26f;
-  --color-gold-500: #b8975a;
-  --color-gold-600: #9a7b43;
-  --color-ink: #3d2f2b;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --color-vinho-50: #f9f2f4;
+  --color-vinho-100: #f1dfe4;
+  --color-vinho-600: #6d0f2f;
+  --color-vinho-700: #500a22;
+  --color-coral-100: #ffe4dd;
+  --color-coral-500: #ff6a4d;
+  --color-coral-700: #8f2a12;
+  --color-vermelho-600: #d3122a;
+  --color-vermelho-700: #a50d20;
+  --color-cinza-50: #f7f6f6;
+  --color-cinza-100: #efedee;
+  --color-cinza-200: #ddd8d9;
+  --color-cinza-300: #cfc8ca;
+  --color-cinza-400: #948a8d;
+  --color-cinza-500: #6f6568;
+  --color-cinza-700: #51474a;
+  --color-ink: #1a1416;
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-html { color: var(--color-ink); background: var(--color-nude-50); }
+html { color: var(--color-ink); background: #fff; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--color-coral-500); outline-offset: 2px; }
 
-@utility card { @apply rounded-2xl border border-nude-200 bg-white p-5 shadow-[0_1px_2px_rgba(61,47,43,0.04)]; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50; }
-@utility btn-primary { @apply btn bg-rose-500 text-white shadow-sm hover:bg-rose-600; }
-@utility btn-gold { @apply btn bg-gold-500 text-white shadow-sm hover:bg-gold-600; }
-@utility btn-outline { @apply btn border border-nude-300 bg-white text-ink hover:bg-nude-100; }
-@utility btn-ghost { @apply btn text-ink hover:bg-nude-100; }
-@utility btn-danger { @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50; }
-@utility input { @apply w-full rounded-xl border border-nude-300 bg-white px-3 py-2 text-sm outline-none placeholder:text-nude-500/70 focus:border-rose-400 focus:ring-2 focus:ring-rose-200; }
-@utility label { @apply mb-1 block text-xs font-semibold tracking-wide text-nude-700 uppercase; }
-@utility hint { @apply mt-1 text-xs text-nude-500; }
-@utility badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium; }
+/* Seção de conteúdo: um fio em cima, sem caixa. */
+@utility card { @apply border-t-2 border-ink bg-white pt-4 pb-2; }
+@utility btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xs px-4 py-2 text-base font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm; }
+@utility btn-primary { @apply btn bg-ink text-white hover:bg-vinho-600; }
+@utility btn-outline { @apply btn border-2 border-ink bg-white text-ink hover:bg-cinza-100; }
+@utility btn-ghost { @apply btn text-ink hover:bg-cinza-100; }
+@utility btn-danger { @apply btn border-2 border-vermelho-600 bg-white text-vermelho-700 hover:bg-vermelho-600 hover:text-white; }
+@utility input { @apply min-h-11 w-full rounded-xs border border-cinza-400 bg-white px-3 py-2 text-base outline-none placeholder:text-cinza-500 focus:border-ink focus:ring-1 focus:ring-ink sm:text-sm; }
+@utility label { @apply mb-1 block text-sm font-semibold text-ink; }
+@utility hint { @apply mt-1 text-xs text-cinza-500; }
+@utility badge { @apply inline-flex items-center rounded-xs px-2 py-0.5 text-xs font-semibold whitespace-nowrap; }
 @utility data-table {
   @apply w-full text-left text-sm;
-  & th { @apply border-b border-nude-200 px-3 py-2 text-xs font-semibold tracking-wide text-nude-700 uppercase; }
-  & td { @apply border-b border-nude-100 px-3 py-2.5 align-middle; }
+  & th { @apply border-b border-cinza-300 py-2 pr-4 text-sm font-semibold whitespace-nowrap text-cinza-700; }
+  & td { @apply border-b border-cinza-200 py-3 pr-4 align-middle; }
+  & th:last-child, & td:last-child { @apply pr-0; }
 }
-@utility display { font-family: var(--font-display); }
+/* Links de alternância (Dia/Semana/Mês): o ativo ganha um traço embaixo. */
+@utility tab { @apply inline-flex min-h-11 items-center border-b-3 border-transparent text-base font-medium text-cinza-700 hover:text-ink; }
+@utility tab-on { @apply border-ink font-bold text-ink; }
+/* Amostra de esmalte em forma de unha. */
+@utility nail {
+  @apply relative inline-block shrink-0 rounded-t-full rounded-b-[28%];
+  &::after { content: ""; position: absolute; left: 20%; top: 18%; width: 14%; height: 38%; border-radius: 99px; background: rgb(255 255 255 / 0.45); }
+}
+@utility bloco { @apply rounded-t-xs rounded-b-2xl; }

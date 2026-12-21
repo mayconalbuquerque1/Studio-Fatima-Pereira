@@ -35,34 +35,34 @@ export default async function ProfessionalPage({ params }: { params: Promise<{ i
         <Stat label="Faturamento bruto" value={formatBRL(ind.gross)} />
         {!p.isOwner && (
           <>
-            <Stat label="Taxas devidas" value={formatBRL(ind.feesDue)} accent="gold" />
-            <Stat label="Taxas pagas" value={formatBRL(ind.feesPaid)} accent="gold" hint="Registro de pagamentos na etapa Financeiro" />
-            <Stat label="Taxas pendentes" value={formatBRL(ind.feesPending)} accent="nude" />
-            <Stat label="Destinado ao profissional" value={formatBRL(ind.share)} accent="nude" />
+            <Stat label="Taxas devidas" value={formatBRL(ind.feesDue)} accent="vinho" />
+            <Stat label="Taxas pagas" value={formatBRL(ind.feesPaid)} accent="vinho" hint="Registro de pagamentos na etapa Financeiro" />
+            <Stat label="Taxas pendentes" value={formatBRL(ind.feesPending)} />
+            <Stat label="Destinado ao profissional" value={formatBRL(ind.share)} />
           </>
         )}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.2fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.2fr_1fr]">
         <ProfessionalForm action={updateProfessional.bind(null, id)} professional={p} />
 
         <div className="space-y-6">
           {!p.isOwner && (
             <div className="card">
-              <h2 className="mb-3 font-semibold">Histórico de taxas</h2>
+              <h2 className="mb-3 text-lg font-bold">Histórico de taxas</h2>
               <ul className="space-y-2 text-sm">
                 {history.map((h) => (
-                  <li key={h.id} className="flex justify-between gap-3 border-b border-nude-100 pb-2 last:border-0">
+                  <li key={h.id} className="flex justify-between gap-3 border-b border-cinza-100 pb-2 last:border-0">
                     <span>{describeFee(h.feeType, h.feeValue)}</span>
-                    <span className="text-nude-700">desde {fmtDateTime(h.validFrom)}</span>
+                    <span className="text-cinza-700">desde {fmtDateTime(h.validFrom)}</span>
                   </li>
                 ))}
-                {history.length === 0 && <li className="text-nude-700">Sem registros.</li>}
+                {history.length === 0 && <li className="text-cinza-700">Sem registros.</li>}
               </ul>
             </div>
           )}
           <div className="card overflow-x-auto p-0">
-            <h2 className="px-5 pt-5 font-semibold">Histórico financeiro (últimos concluídos)</h2>
+            <h2 className="pt-4 text-lg font-bold">Histórico financeiro (últimos concluídos)</h2>
             <table className="data-table mt-3">
               <thead>
                 <tr><th>Data</th><th>Cliente</th><th className="text-right">Valor</th><th className="text-right">Taxa</th><th className="text-right">Profissional</th></tr>
@@ -70,7 +70,7 @@ export default async function ProfessionalPage({ params }: { params: Promise<{ i
               <tbody>
                 {done.map((a) => (
                   <tr key={a.id}>
-                    <td><Link className="text-rose-600 hover:underline" href={`/agenda/${a.id}`}>{fmtDateTime(a.startsAt)}</Link></td>
+                    <td><Link className="text-vinho-600 hover:underline" href={`/agenda/${a.id}`}>{fmtDateTime(a.startsAt)}</Link></td>
                     <td>{a.clientName}</td>
                     <td className="text-right">{formatBRL(a.priceCents)}</td>
                     <td className="text-right">{formatBRL(a.feeCents)}</td>
@@ -78,7 +78,7 @@ export default async function ProfessionalPage({ params }: { params: Promise<{ i
                   </tr>
                 ))}
                 {done.length === 0 && (
-                  <tr><td colSpan={5} className="text-center text-nude-700">Nenhum atendimento concluído ainda.</td></tr>
+                  <tr><td colSpan={5} className="text-center text-cinza-700">Nenhum atendimento concluído ainda.</td></tr>
                 )}
               </tbody>
             </table>
@@ -92,7 +92,7 @@ export default async function ProfessionalPage({ params }: { params: Promise<{ i
 
 function StatusLegend() {
   return (
-    <p className="text-xs text-nude-500">
+    <p className="text-xs text-cinza-500">
       Somente atendimentos <StatusBadge status="concluido" /> entram no faturamento. A taxa de cada um fica registrada com o valor vigente no dia da conclusão.
     </p>
   );

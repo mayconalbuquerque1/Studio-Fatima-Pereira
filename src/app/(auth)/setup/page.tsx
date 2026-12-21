@@ -10,8 +10,8 @@ export default async function SetupPage() {
   if (await hasAnyUser()) redirect("/login");
   return (
     <>
-      <h1 className="text-lg font-semibold">Primeiro acesso</h1>
-      <p className="mb-4 mt-1 text-sm text-nude-700">Crie a conta da proprietária. Só é possível criar uma conta.</p>
+      <h1 className="text-3xl font-extrabold tracking-tight">Primeiro acesso</h1>
+      <p className="mb-4 mt-1 text-sm text-cinza-700">Crie a conta da proprietária. Só é possível criar uma conta.</p>
       <ActionForm action={setupAction} className="space-y-4">
         <Field label="Código de configuração" hint="Definido na variável SETUP_CODE da hospedagem.">
           <input className="input" name="code" type="password" required />

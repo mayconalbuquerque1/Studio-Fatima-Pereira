@@ -23,10 +23,10 @@ export function ClientForm({ action, client }: { action: (s: ActionState, fd: Fo
         <textarea className="input min-h-24" name="notes" defaultValue={client?.notes ?? ""} />
       </Field>
       <label className="flex items-start gap-2 text-sm sm:col-span-2">
-        <input type="checkbox" name="marketingConsent" defaultChecked={client?.marketingConsent ?? false} className="mt-0.5 h-4 w-4 accent-rose-500" />
+        <input type="checkbox" name="marketingConsent" defaultChecked={client?.marketingConsent ?? false} className="mt-0.5 h-4 w-4 accent-vinho-600" />
         <span>
           A cliente autorizou receber mensagens de lembrete e promoções (WhatsApp/SMS).
-          <span className="block text-xs text-nude-500">Pergunte à cliente antes de marcar. Ela pode retirar a autorização a qualquer momento.</span>
+          <span className="block text-xs text-cinza-500">Pergunte à cliente antes de marcar. Ela pode retirar a autorização a qualquer momento.</span>
         </span>
       </label>
       <div className="sm:col-span-2">
