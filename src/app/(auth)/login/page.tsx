@@ -13,9 +13,9 @@ export default async function LoginPage() {
   const configured = await hasAnyUser();
   return (
     <>
-      <h1 className="mb-4 text-lg font-semibold">Entrar</h1>
+      <h1 className="mb-4 text-3xl font-extrabold tracking-tight">Entrar</h1>
       {!configured && (
-        <p className="mb-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">
+        <p className="mb-4 rounded bg-vinho-50 p-3 text-sm text-vinho-600">
           Primeiro acesso? <Link className="font-semibold underline" href="/setup">Crie a conta da proprietária</Link>.
         </p>
       )}

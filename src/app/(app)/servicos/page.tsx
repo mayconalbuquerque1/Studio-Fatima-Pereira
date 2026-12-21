@@ -26,7 +26,7 @@ export default async function ServicesPage() {
             <tbody>
               {list.map((s) => (
                 <tr key={s.id} className={s.active ? "" : "opacity-50"}>
-                  <td><Link className="font-medium text-rose-600 hover:underline" href={`/servicos/${s.id}`}>{s.name}</Link></td>
+                  <td><Link className="font-medium text-vinho-600 hover:underline" href={`/servicos/${s.id}`}>{s.name}</Link></td>
                   <td>{s.category ?? "—"}</td>
                   <td>{s.durationMinutes} min</td>
                   <td className="text-right">{formatBRL(s.priceCents)}</td>

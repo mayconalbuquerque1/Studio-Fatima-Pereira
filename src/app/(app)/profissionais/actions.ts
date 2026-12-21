@@ -7,6 +7,7 @@ import { db } from "@/db";
 import { professionalFeeHistory, professionals, type FeeType } from "@/db/schema";
 import { type ActionState, formOptional, formString, normalizePhone, validDateOrNull } from "@/lib/action";
 import { requireUser } from "@/lib/auth";
+import { ESMALTES } from "@/lib/esmaltes";
 import { updateProfessionalFee } from "@/lib/domain/professionals";
 import { parseBRLToCents, parsePercentToBps } from "@/lib/money";
 
@@ -20,7 +21,7 @@ function parse(fd: FormData) {
   if (feeValue == null) {
     return { error: feeType === "fixo" ? "Taxa inválida. Use o formato 15,00." : "Percentual inválido (0 a 100)." } as const;
   }
-  const color = /^#[0-9a-f]{6}$/i.test(formString(fd, "color")) ? formString(fd, "color") : "#d8a7b1";
+  const color = /^#[0-9a-f]{6}$/i.test(formString(fd, "color")) ? formString(fd, "color") : ESMALTES[0].hex;
   return {
     data: {
       name,

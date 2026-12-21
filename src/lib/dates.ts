@@ -114,3 +114,13 @@ export function capFirst(s: string): string {
 }
 
 export { addDays, addMinutes, addMonths };
+
+/** Título da agenda: "Terça, 22 de dezembro", "20 a 26 de dezembro" ou "Dezembro de 2026". */
+export function rangeTitle(view: CalendarView, ref: TZDate, days: TZDate[]): string {
+  if (view === "mes") return capFirst(fmt(ref, "MMMM 'de' yyyy"));
+  const [a, b] = view === "dia" ? [ref, ref] : [days[0], days[days.length - 1]];
+  const year = b.getFullYear() === nowTz().getFullYear() ? "" : ` de ${b.getFullYear()}`;
+  const end = fmt(b, "d 'de' MMMM") + year;
+  if (view === "dia") return `${capFirst(fmt(ref, "EEEE").replace("-feira", ""))}, ${end}`;
+  return `${fmt(a, a.getMonth() === b.getMonth() ? "d" : "d 'de' MMMM")} a ${end}`;
+}

@@ -1,5 +1,6 @@
 import type { Professional } from "@/db/schema";
 import type { ActionState } from "@/lib/action";
+import { ESMALTES } from "@/lib/esmaltes";
 import { bpsToPercentInput, centsToInput } from "@/lib/money";
 import { ActionForm, SubmitButton } from "./action-form";
 import { Field } from "./ui";
@@ -7,11 +8,16 @@ import { Field } from "./ui";
 export function ProfessionalForm({
   action,
   professional: p,
+  defaultColor = ESMALTES[0].hex,
 }: {
   action: (s: ActionState, fd: FormData) => Promise<ActionState>;
   professional?: Professional;
+  defaultColor?: string;
 }) {
   const feeInput = p ? (p.feeType === "fixo" ? centsToInput(p.feeValue) : bpsToPercentInput(p.feeValue)) : "";
+  const color = p?.color ?? defaultColor;
+  // Cor antiga, fora da cartela: continua valendo até ela escolher outra.
+  const swatches = ESMALTES.some((e) => e.hex === color) ? ESMALTES : [{ name: "Atual", hex: color }, ...ESMALTES];
   return (
     <ActionForm action={action} className="card grid gap-4 sm:grid-cols-2">
       <Field label="Nome" className="sm:col-span-2">
@@ -26,13 +32,22 @@ export function ProfessionalForm({
       <Field label="Data de início">
         <input className="input" type="date" name="startDate" defaultValue={p?.startDate ?? ""} />
       </Field>
-      <Field label="Cor na agenda">
-        <input className="input h-10 p-1" type="color" name="color" defaultValue={p?.color ?? "#d8a7b1"} />
-      </Field>
+      <fieldset className="sm:col-span-2">
+        <legend className="label">Esmalte na agenda</legend>
+        <div className="flex flex-wrap gap-1">
+          {swatches.map((e) => (
+            <label key={e.hex} className="flex w-20 cursor-pointer flex-col items-center gap-1.5 rounded-xs py-2 text-sm has-checked:bg-cinza-100 has-checked:font-bold has-focus-visible:outline-3 has-focus-visible:outline-coral-500">
+              <input type="radio" name="color" value={e.hex} defaultChecked={e.hex === color} className="sr-only" />
+              <span className="nail h-12 w-8" style={{ background: e.hex }} />
+              {e.name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
-      <div className="rounded-xl bg-rose-50 p-4 sm:col-span-2">
+      <div className="rounded bg-vinho-50 p-4 sm:col-span-2">
         <p className="text-sm font-semibold text-ink">Taxa cobrada pela proprietária</p>
-        <p className="mb-3 text-xs text-nude-700">
+        <p className="mb-3 text-xs text-cinza-700">
           Calculada automaticamente ao concluir cada atendimento. Mudar a taxa só vale para atendimentos concluídos depois da mudança.
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -59,10 +74,10 @@ export function ProfessionalForm({
       </Field>
       <div className="flex flex-wrap gap-6 sm:col-span-2">
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" name="active" defaultChecked={p?.active ?? true} className="h-4 w-4 accent-rose-500" /> Ativo
+          <input type="checkbox" name="active" defaultChecked={p?.active ?? true} className="h-4 w-4 accent-vinho-600" /> Ativo
         </label>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" name="isOwner" defaultChecked={p?.isOwner ?? false} className="h-4 w-4 accent-rose-500" />
+          <input type="checkbox" name="isOwner" defaultChecked={p?.isOwner ?? false} className="h-4 w-4 accent-vinho-600" />
           É a proprietária (atendimentos dela são 100% receita própria)
         </label>
       </div>

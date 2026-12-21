@@ -7,7 +7,7 @@ export default function Page() {
     <>
       <PageHeader title="Financeiro" />
       <Empty>
-        <p className="display text-xl text-ink">Em construção (etapa 2)</p>
+        <p className="text-xl font-bold text-ink">Em construção (etapa 2)</p>
         <p className="mt-2">Pagamentos de taxas pelos profissionais, taxas pagas e pendentes, formas de pagamento das clientes.</p>
         <p className="mt-2">Os atendimentos concluídos desde já guardam todos os valores, então nada se perde até lá.</p>
       </Empty>

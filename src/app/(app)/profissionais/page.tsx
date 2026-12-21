@@ -23,21 +23,21 @@ export default async function ProfessionalsPage() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((p) => (
-            <Link key={p.id} href={`/profissionais/${p.id}`} className={`card block transition hover:ring-2 hover:ring-gold-300 ${p.active ? "" : "opacity-60"}`}>
+            <Link key={p.id} href={`/profissionais/${p.id}`} className={`card block transition hover:bg-vinho-50 ${p.active ? "" : "opacity-60"}`}>
               <div className="flex items-center gap-3">
-                <span className="h-10 w-10 shrink-0 rounded-full" style={{ background: p.color }} />
+                <span className="nail h-14 w-9" style={{ background: p.color }} />
                 <div className="min-w-0">
-                  <p className="truncate font-semibold">{p.name}</p>
-                  <p className="truncate text-xs text-nude-700">{p.specialty ?? "—"} · {formatPhone(p.phone)}</p>
+                  <p className="truncate text-lg font-bold">{p.name}</p>
+                  <p className="truncate text-sm text-cinza-700">{p.specialty ?? "—"} · {formatPhone(p.phone)}</p>
                 </div>
               </div>
               <div className="mt-4 flex flex-wrap gap-2 text-xs">
                 {p.isOwner ? (
-                  <span className="badge bg-gold-300/40 text-gold-600">Proprietária</span>
+                  <span className="badge bg-coral-100 text-coral-700">Proprietária</span>
                 ) : (
-                  <span className="badge bg-rose-100 text-rose-700">Taxa: {describeFee(p.feeType, p.feeValue)}</span>
+                  <span className="badge bg-vinho-100 text-vinho-600">Taxa: {describeFee(p.feeType, p.feeValue)}</span>
                 )}
-                {!p.active && <span className="badge bg-zinc-100 text-zinc-600">Inativo</span>}
+                {!p.active && <span className="badge border border-cinza-300 text-cinza-700">Inativo</span>}
               </div>
             </Link>
           ))}

@@ -37,18 +37,18 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
         }
       />
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat label="Primeiro atendimento" value={fmtDate(data.firstVisit)} accent="nude" />
-        <Stat label="Último atendimento" value={fmtDate(data.lastVisit)} accent="nude" />
+        <Stat label="Primeiro atendimento" value={fmtDate(data.firstVisit)} />
+        <Stat label="Último atendimento" value={fmtDate(data.lastVisit)} />
         <Stat label="Serviços realizados" value={data.visits} />
-        <Stat label="Total gasto" value={formatBRL(data.totalSpent)} accent="gold" />
+        <Stat label="Total gasto" value={formatBRL(data.totalSpent)} accent="vinho" />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_1.2fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_1.2fr]">
         <div className="space-y-6">
           <ClientForm action={updateClient.bind(null, id)} client={client} />
           <details className="card">
-            <summary className="cursor-pointer text-sm font-semibold text-red-700">Excluir dados pessoais (LGPD)</summary>
-            <p className="mt-3 text-sm text-nude-700">
+            <summary className="cursor-pointer text-sm font-semibold text-vermelho-700">Excluir dados pessoais (LGPD)</summary>
+            <p className="mt-3 text-sm text-cinza-700">
               Use quando a cliente pedir a exclusão dos dados. Nome, telefone, aniversário e observações serão apagados e
               os horários futuros cancelados. Os valores dos atendimentos já feitos continuam no financeiro, sem identificar a cliente.
               Esta ação não pode ser desfeita.
@@ -64,7 +64,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
         </div>
 
         <div className="card overflow-x-auto p-0">
-          <h2 className="px-5 pt-5 font-semibold">Histórico</h2>
+          <h2 className="pt-4 text-lg font-bold">Histórico</h2>
           <table className="data-table mt-3">
             <thead>
               <tr><th>Data</th><th>Serviço</th><th>Profissional</th><th>Status</th><th className="text-right">Valor</th></tr>
@@ -72,14 +72,14 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
             <tbody>
               {history.map((a) => (
                 <tr key={a.id}>
-                  <td className="whitespace-nowrap"><Link className="text-rose-600 hover:underline" href={`/agenda/${a.id}`}>{fmtDateTime(a.startsAt)}</Link></td>
+                  <td className="whitespace-nowrap"><Link className="text-vinho-600 hover:underline" href={`/agenda/${a.id}`}>{fmtDateTime(a.startsAt)}</Link></td>
                   <td>{a.serviceName}</td>
                   <td>{a.professionalName}</td>
                   <td><StatusBadge status={a.status} /></td>
                   <td className="text-right">{formatBRL(a.priceCents)}</td>
                 </tr>
               ))}
-              {history.length === 0 && <tr><td colSpan={5} className="text-center text-nude-700">Nenhum atendimento ainda.</td></tr>}
+              {history.length === 0 && <tr><td colSpan={5} className="text-center text-cinza-700">Nenhum atendimento ainda.</td></tr>}
             </tbody>
           </table>
         </div>
